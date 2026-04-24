@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceWell — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-wrap">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+      <div class="brand">
+        <div class="brand-icon">🎙️</div>
+        <span class="brand-name">VoiceWell</span>
+      </div>
+      <div class="auth-hero">
+        <h1>Speak with<br><em>confidence.</em></h1>
+        <p>AI-powered speech therapy that meets you where you are — every single day.</p>
+      </div>
+      <div class="feature-list">
+        <div class="feat"><span class="feat-dot"></span>Real-time Groq AI therapist chat</div>
+        <div class="feat"><span class="feat-dot"></span>Speech recording & analysis</div>
+        <div class="feat"><span class="feat-dot"></span>Personalized exercise plans</div>
+        <div class="feat"><span class="feat-dot"></span>Book certified speech doctors</div>
+      </div>
+      <div class="orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="form-card">
+        <h2>Welcome back</h2>
+        <p class="form-sub">Continue your speech therapy journey</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label>Email address</label>
+            <div class="inp-wrap">
+              <svg class="inp-icon" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+              <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <div class="inp-wrap">
+              <svg class="inp-icon" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+              <input type="password" id="password" placeholder="Your password" required autocomplete="current-password">
+            </div>
+          </div>
+
+          <div class="alert" id="alert" style="display:none;"></div>
+
+          <button type="submit" class="btn-main" id="submitBtn">
+            <span id="btnText">Sign In</span>
+            <span id="btnLoader" class="loader" style="display:none;"></span>
+          </button>
+        </form>
+
+        <div class="form-footer">
+          Don't have an account? <a href="register.html">Create one free →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authSubmit({
+        url: `${API}/api/login`,
+        body: {
+          email: document.getElementById("email").value,
+          password: document.getElementById("password").value
+        },
+        onSuccess: (data) => {
+          localStorage.setItem("vw_user", JSON.stringify(data.user));
+          window.location.href = "dashboard.html";
+        },
+        errorMsg: "Invalid email or password."
+      });
+    });
+  </script>
+</body>
+</html>

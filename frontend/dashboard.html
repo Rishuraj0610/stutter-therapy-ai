@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceWell — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     SIDEBAR
+════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <div class="brand">
+      <div class="brand-icon">🎙️</div>
+      <span class="brand-name">VoiceWell</span>
+    </div>
+
+    <div class="nav-group-label">Main</div>
+    <button class="nav-btn active" data-section="home">
+      <span class="nav-ico">
+        <svg viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+      </span>
+      Dashboard
+    </button>
+    <button class="nav-btn" data-section="practice">
+      <span class="nav-ico">
+        <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd"/></svg>
+      </span>
+      AI Practice
+    </button>
+    <button class="nav-btn" data-section="exercises">
+      <span class="nav-ico">
+        <svg viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+      </span>
+      Exercises
+    </button>
+
+    <div class="nav-group-label">Insights</div>
+    <button class="nav-btn" data-section="analysis">
+      <span class="nav-ico">
+        <svg viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+      </span>
+      My Analysis
+    </button>
+
+    <div class="nav-group-label">Care</div>
+    <button class="nav-btn" data-section="appointments">
+      <span class="nav-ico">
+        <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+      </span>
+      Appointments
+    </button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="user-card">
+      <div class="user-avatar" id="sidebarAvatar">?</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading…</div>
+        <div class="user-role">Speech Therapy</div>
+      </div>
+    </div>
+    <button class="nav-btn logout-btn" onclick="logout()">
+      <span class="nav-ico">
+        <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/></svg>
+      </span>
+      Sign Out
+    </button>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════ -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰</button>
+      <h1 class="page-title" id="pageTitle">Dashboard</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="streak-chip">🔥 <span id="streakCount">7</span> day streak</div>
+      <div class="topbar-avatar" id="topbarAvatar">?</div>
+    </div>
+  </header>
+
+  <!-- ═══ HOME ═══ -->
+  <section id="home" class="section active">
+
+    <div class="welcome-card">
+      <div class="welcome-text">
+        <p class="welcome-greeting">Good day,</p>
+        <h2 class="welcome-name" id="welcomeName">there 👋</h2>
+        <p class="welcome-sub">You've completed <strong id="doneTodayCount">0</strong> of 4 exercises today. Keep going!</p>
+        <div class="welcome-btns">
+          <button class="chip-btn teal" onclick="navigate('practice')">🎤 Start Practice</button>
+          <button class="chip-btn ghost" onclick="navigate('exercises')">📋 View Exercises</button>
+        </div>
+      </div>
+      <div class="welcome-visual">🎙️</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box border-teal">
+        <div class="stat-lbl">Fluency Score</div>
+        <div class="stat-val" id="statFluency">—</div>
+        <div class="stat-change up">↑ +6% this week</div>
+      </div>
+      <div class="stat-box border-amber">
+        <div class="stat-lbl">Sessions Done</div>
+        <div class="stat-val" id="statSessions">—</div>
+        <div class="stat-change up">↑ +3 this week</div>
+      </div>
+      <div class="stat-box border-purple">
+        <div class="stat-lbl">Confidence</div>
+        <div class="stat-val" id="statConfidence">—</div>
+        <div class="stat-change up">↑ +8% this week</div>
+      </div>
+      <div class="stat-box border-pink">
+        <div class="stat-lbl">Accuracy</div>
+        <div class="stat-val" id="statAccuracy">—</div>
+        <div class="stat-change up">↑ +4% this week</div>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <!-- Today's exercises preview -->
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">📋 Today's Plan</span>
+          <button class="link-btn" onclick="navigate('exercises')">See all →</button>
+        </div>
+        <ul class="ex-list" id="homeTodayList">
+          <li class="ex-item skeleton"></li>
+          <li class="ex-item skeleton"></li>
+          <li class="ex-item skeleton"></li>
+        </ul>
+      </div>
+
+      <!-- Upcoming appointments -->
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">📅 Appointments</span>
+          <button class="link-btn" onclick="navigate('appointments')">Book more →</button>
+        </div>
+        <div id="homeApptList">
+          <div class="empty-state">No upcoming appointments.<br>Book a session with a specialist.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ PRACTICE ═══ -->
+  <section id="practice" class="section">
+
+    <div class="practice-grid">
+
+      <!-- LEFT column -->
+      <div class="practice-left">
+
+        <!-- Script card -->
+        <div class="card mb16">
+          <div class="card-hd">
+            <span class="card-title">📖 Practice Script</span>
+            <div style="display:flex;gap:8px;">
+              <button class="icon-btn" title="Hear it" onclick="readScript()">🔊</button>
+              <button class="icon-btn" title="New script" onclick="nextScript()">🔀</button>
+            </div>
+          </div>
+          <div class="script-block">
+            <p class="script-text" id="scriptText">"The rain in Spain stays mainly in the plain."</p>
+            <div class="script-meta" id="scriptMeta">Difficulty: Beginner · Focus: Fluency</div>
+          </div>
+        </div>
+
+        <!-- Recorder card -->
+        <div class="card">
+          <div class="card-title mb8">🎙️ Record & Analyze</div>
+          <p class="card-sub mb16">Say the script above. Our AI will score your fluency in real-time.</p>
+
+          <div class="recorder-controls">
+            <button class="rec-btn" id="recBtn" onclick="toggleRecord()">
+              <span class="rec-dot"></span> Start Recording
+            </button>
+            <span class="rec-status" id="recStatus">Ready</span>
+          </div>
+
+          <div id="analysisResult" class="analysis-box" style="display:none;">
+            <div class="score-row">
+              <div class="score-item">
+                <div class="score-num" id="scoreFluency">—</div>
+                <div class="score-lbl">Fluency</div>
+              </div>
+              <div class="score-item">
+                <div class="score-num" id="scoreAccuracy">—</div>
+                <div class="score-lbl">Accuracy</div>
+              </div>
+              <div class="score-item">
+                <div class="score-num" id="scorePace">—</div>
+                <div class="score-lbl">Pace</div>
+              </div>
+            </div>
+            <div class="analysis-feedback" id="analysisFeedback"></div>
+            <div class="analysis-tip" id="analysisTip"></div>
+          </div>
+        </div>
+
+      </div><!-- /practice-left -->
+
+      <!-- RIGHT column — AI CHAT -->
+      <div class="card chat-card">
+        <div class="card-hd mb8">
+          <div>
+            <div class="card-title">🤖 Dr. Aria — AI Therapist</div>
+            <div class="card-sub">Powered by Groq · llama3-8b-8192</div>
+          </div>
+          <div class="ai-indicator"><span></span> Online</div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg ai">
+            <div class="msg-meta">Dr. Aria · AI Therapist</div>
+            <div class="msg-bubble">
+              Hello! 👋 I'm Dr. Aria, your AI speech therapist. I'm here to help with stuttering techniques, breathing, confidence, and daily practice. What would you like to work on today?
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-footer">
+          <div class="chat-input-wrap">
+            <input
+              id="chatInput"
+              class="chat-input"
+              placeholder="Ask Dr. Aria anything…"
+              onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"
+            >
+            <button class="voice-input-btn" id="voiceInputBtn" title="Speak to type" onclick="startVoiceInput()">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+          <button class="send-btn" onclick="sendChat()">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /practice-grid -->
+  </section>
+
+  <!-- ═══ EXERCISES ═══ -->
+  <section id="exercises" class="section">
+    <div class="section-hd">
+      <div>
+        <h2 class="section-title">Today's Exercise Plan</h2>
+        <p class="section-sub">AI-generated for your level and goals</p>
+      </div>
+      <button class="chip-btn teal" onclick="loadExercises(true)">🔄 Regenerate Plan</button>
+    </div>
+
+    <div class="exercises-grid" id="exercisesGrid">
+      <!-- JS populated -->
+      <div class="ex-card skeleton-card"></div>
+      <div class="ex-card skeleton-card"></div>
+      <div class="ex-card skeleton-card"></div>
+      <div class="ex-card skeleton-card"></div>
+    </div>
+
+    <!-- Tongue Twister section -->
+    <div class="card mt24">
+      <div class="card-hd">
+        <span class="card-title">👅 Tongue Twister Training</span>
+        <button class="icon-btn" onclick="newTwister()">🔀 New</button>
+      </div>
+      <div class="twister-display">
+        <p class="twister-text" id="twisterText"></p>
+        <p class="twister-level" id="twisterLevel"></p>
+      </div>
+      <div class="twister-controls">
+        <button class="chip-btn teal" onclick="readTwister()">🔊 Hear it</button>
+        <button class="chip-btn ghost" onclick="practiceTwister()">🎤 Practice</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ANALYSIS ═══ -->
+  <section id="analysis" class="section">
+
+    <div class="section-hd">
+      <div>
+        <h2 class="section-title">My Progress Report</h2>
+        <p class="section-sub">Tracking your speech improvement over time</p>
+      </div>
+    </div>
+
+    <!-- Big metric row -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-icon">🎯</div>
+        <div class="metric-lbl">Overall Fluency</div>
+        <div class="metric-val">72<span class="metric-unit">%</span></div>
+        <div class="metric-chg up">↑ +8% this month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">🌊</div>
+        <div class="metric-lbl">Smoothness</div>
+        <div class="metric-val">68<span class="metric-unit">%</span></div>
+        <div class="metric-chg up">↑ +5% this month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">💪</div>
+        <div class="metric-lbl">Confidence</div>
+        <div class="metric-val">80<span class="metric-unit">%</span></div>
+        <div class="metric-chg up">↑ +12% this month</div>
+      </div>
+    </div>
+
+    <div class="analysis-grid">
+      <!-- Skill breakdown -->
+      <div class="card">
+        <div class="card-title mb16">📈 Skill Breakdown</div>
+        <div class="skill-bars">
+          <div class="skill-row">
+            <div class="skill-info"><span>Pronunciation</span><span class="skill-pct teal-txt">78%</span></div>
+            <div class="prog-track"><div class="prog-fill teal-fill" style="width:0%" data-target="78"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Rhythm & Pace</span><span class="skill-pct amber-txt">65%</span></div>
+            <div class="prog-track"><div class="prog-fill amber-fill" style="width:0%" data-target="65"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Breath Control</span><span class="skill-pct purple-txt">72%</span></div>
+            <div class="prog-track"><div class="prog-fill purple-fill" style="width:0%" data-target="72"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Articulation</span><span class="skill-pct pink-txt">58%</span></div>
+            <div class="prog-track"><div class="prog-fill pink-fill" style="width:0%" data-target="58"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info"><span>Confidence</span><span class="skill-pct teal-txt">80%</span></div>
+            <div class="prog-track"><div class="prog-fill teal-fill" style="width:0%" data-target="80"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly summary -->
+      <div class="card">
+        <div class="card-title mb16">📅 Weekly Summary</div>
+        <div class="summary-list">
+          <div class="summary-row">
+            <span class="summary-ico">🏆</span>
+            <div class="summary-txt">
+              <div class="summary-main">Sessions Completed</div>
+              <div class="summary-sub">12 sessions this week</div>
+            </div>
+            <span class="summary-badge up">+3</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-ico">⏱️</span>
+            <div class="summary-txt">
+              <div class="summary-main">Practice Time</div>
+              <div class="summary-sub">4h 32m total</div>
+            </div>
+            <span class="summary-badge up">+45m</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-ico">💬</span>
+            <div class="summary-txt">
+              <div class="summary-main">AI Chats with Dr. Aria</div>
+              <div class="summary-sub">38 messages sent</div>
+            </div>
+            <span class="summary-badge up">+12</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-ico">📉</span>
+            <div class="summary-txt">
+              <div class="summary-main">Stutter Frequency</div>
+              <div class="summary-sub">Avg 2.4 per minute</div>
+            </div>
+            <span class="summary-badge up">−0.8</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Insight -->
+    <div class="ai-insight-card" id="aiInsightCard">
+      <div class="ai-insight-hd">
+        <span>🧠</span> AI Weekly Insight
+        <button class="link-btn ml-auto" onclick="loadAiInsight()">Refresh →</button>
+      </div>
+      <div class="ai-insight-body" id="aiInsightBody">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ APPOINTMENTS ═══ -->
+  <section id="appointments" class="section">
+
+    <div class="section-hd">
+      <div>
+        <h2 class="section-title">Book a Specialist</h2>
+        <p class="section-sub">Certified speech therapists — online & in-clinic</p>
+      </div>
+    </div>
+
+    <div class="doctors-grid" id="doctorsGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- My appointments -->
+    <div class="mt32">
+      <div class="section-hd mb16">
+        <h3 class="section-title" style="font-size:20px;">📋 My Appointments</h3>
+      </div>
+      <div id="myApptList">
+        <div class="empty-state">No appointments booked yet.</div>
+      </div>
+    </div>
+
+  </section>
+
+</main><!-- /main -->
+
+<!-- ═══ BOOKING MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 class="modal-title" id="modalTitle">Book Appointment</h3>
+    <p class="modal-sub" id="modalSub"></p>
+
+    <div class="modal-field">
+      <label>Date</label>
+      <input type="date" id="bookDate">
+    </div>
+    <div class="modal-field">
+      <label>Time Slot</label>
+      <select id="bookTime">
+        <option value="09:00">9:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="16:00">4:00 PM</option>
+        <option value="17:00">5:00 PM</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>Session Mode</label>
+      <select id="bookMode">
+        <option value="Online">🎥 Online (Video Call)</option>
+        <option value="Clinic">🏥 Clinic Visit</option>
+        <option value="Phone">📞 Phone Call</option>
+      </select>
+    </div>
+
+    <div class="modal-actions">
+      <button class="chip-btn ghost" onclick="closeModal()">Cancel</button>
+      <button class="chip-btn teal" onclick="confirmBooking()">Confirm Booking ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EXERCISE MODAL ═══ -->
+<div class="modal-overlay" id="exModalOverlay" onclick="closeExModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeExModal()">✕</button>
+    <div class="ex-modal-icon" id="exModalIcon"></div>
+    <h3 class="modal-title" id="exModalTitle"></h3>
+    <p class="modal-sub" id="exModalDesc"></p>
+    <div class="ex-steps" id="exModalSteps"></div>
+    <div class="modal-actions" style="margin-top:24px;">
+      <button class="chip-btn ghost" onclick="closeExModal()">Close</button>
+      <button class="chip-btn teal" onclick="markExDone()">✓ Mark Complete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
