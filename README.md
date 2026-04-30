@@ -1,4 +1,4 @@
-# 🎙️ VoiceWell — AI-Powered Speech Therapy Platform
+# 🎙️ AI-Based Stutter Therapy Platform
 
 > An intelligent web application that helps people manage stuttering and fluency disorders through AI-driven therapy, progress tracking, and doctor appointment booking.
 
@@ -6,7 +6,7 @@
 
 ## 📌 About the Project
 
-VoiceWell is a full-stack AI speech therapy platform powered by **Groq AI** (LLaMA model). Users interact with **Dr. Aria**, an empathetic AI speech therapist that provides evidence-based therapy techniques, personalized exercise plans, and real-time speech analysis — all from the browser.
+AI-Based Stutter Therapy is a full-stack AI speech therapy platform powered by **Groq AI** (LLaMA model). Users interact with **Dr. Aria**, an empathetic AI speech therapist that provides evidence-based therapy techniques, personalized exercise plans, and real-time speech analysis — all from the browser.
 
 ---
 
