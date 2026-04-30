@@ -165,7 +165,7 @@ Dr. Aria is powered by Groq's LLaMA model and is trained to:
 
 **Rishu Raj**
 - GitHub: [@Rishuraj0610](https://github.com/Rishuraj0610)
-- LinkedIn: *(Add your LinkedIn URL)*
+
 
 ---
 
